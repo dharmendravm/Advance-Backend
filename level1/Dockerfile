@@ -1,10 +1,16 @@
-FROM node
+FROM node:22-alpine
+
+WORKDIR /level1
+
+COPY package*.json ./
+
+RUN npm install
+
+COPY . .
 
 ENV MONGO_DB_USERNAME=admin \
     MONGO_DB_PWD=qwerty
 
-RUN mkdir -p testapp
+EXPOSE 3000
 
-COPY . /level1
-
-CMD ["node", "/level1/index.js"]
+CMD [ "node", "index.js" ]
